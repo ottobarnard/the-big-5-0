@@ -18,13 +18,13 @@ Open daarna http://localhost:3000.
 
 ## Op Railway zetten
 
-1. **Resend:** maak een gratis account op resend.com **met otto@copperwire.nl**.
+1. **Resend:** maak een gratis account op resend.com **met camilesmeets@gmail.com**.
    Zonder eigen domein mag Resend alleen mailen naar het adres van je eigen account.
    Maak daar een API-key aan (API Keys → Create API Key).
 2. **Railway:** New Project → Deploy from GitHub repo → kies deze repo.
 3. **Variables:** zet bij de service in Railway:
    - `RESEND_API_KEY`: de key uit stap 1
-   - `MAIL_TO` (optioneel): ontvanger, standaard otto@copperwire.nl
+   - `MAIL_TO` (optioneel): ontvanger, standaard camilesmeets@gmail.com
 4. **Domein:** Settings → Networking → Generate Domain. Die link deel je met de gasten.
 
 Railway herkent het Node-project zelf en start het met `npm start`.
@@ -34,6 +34,6 @@ Railway herkent het Node-project zelf en start het met `npm start`.
 | Variabele        | Standaard                                 |
 | ---------------- | ----------------------------------------- |
 | `RESEND_API_KEY` | (verplicht)                               |
-| `MAIL_TO`        | `otto@copperwire.nl`                      |
+| `MAIL_TO`        | `camilesmeets@gmail.com`                      |
 | `MAIL_FROM`      | `The big 5.0 <onboarding@resend.dev>`     |
 | `PORT`           | wordt door Railway gezet                  |

@@ -3,7 +3,7 @@
 //
 // Omgevingsvariabelen (in Railway → Variables):
 //   RESEND_API_KEY  verplicht: API-key van je Resend-account
-//   MAIL_TO         ontvanger van de aanmeldingen (standaard otto@copperwire.nl)
+//   MAIL_TO         ontvanger van de aanmeldingen (standaard camilesmeets@gmail.com)
 //   MAIL_FROM       afzender (standaard "The big 5.0 <onboarding@resend.dev>")
 //   PORT            wordt door Railway zelf gezet
 
@@ -13,7 +13,7 @@ import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const PORT = process.env.PORT || 3000;
-const MAIL_TO = process.env.MAIL_TO || "otto@copperwire.nl";
+const MAIL_TO = process.env.MAIL_TO || "camilesmeets@gmail.com";
 const MAIL_FROM = process.env.MAIL_FROM || "The big 5.0 <onboarding@resend.dev>";
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 
@@ -61,15 +61,17 @@ async function handleAanmelding(req, res) {
 
   const naam = String(input.naam || "").trim().slice(0, 100);
   const aantal = parseInt(input.aantal, 10);
+  const email = String(input.email || "").trim().slice(0, 200);
   const slapen = ["Ja", "Nee", "Weet ik nog niet"].includes(input.slapen) ? input.slapen : "";
   const bericht = String(input.bericht || "").trim().slice(0, 2000);
 
   if (!naam) return json(res, 400, { ok: false, error: "Vul je naam even in." });
   if (!aantal || aantal < 1 || aantal > 50) return json(res, 400, { ok: false, error: "Met hoeveel personen kom je?" });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json(res, 400, { ok: false, error: "Vul een geldig e-mailadres in." });
   if (!slapen) return json(res, 400, { ok: false, error: "Laat even weten of je wilt blijven slapen." });
 
   // Altijd ook in de Railway-logs, als reservekopie.
-  console.log("AANMELDING", JSON.stringify({ naam, aantal, slapen, bericht, tijd: new Date().toISOString() }));
+  console.log("AANMELDING", JSON.stringify({ naam, aantal, email, slapen, bericht, tijd: new Date().toISOString() }));
 
   if (!RESEND_API_KEY) {
     console.error("RESEND_API_KEY ontbreekt: aanmelding niet gemaild.");
@@ -79,6 +81,7 @@ async function handleAanmelding(req, res) {
   const rows = [
     ["Naam", naam],
     ["Aantal personen", aantal],
+    ["E-mail", email],
     ["Blijven slapen", slapen],
     ["Bericht", bericht || "-"],
   ];
@@ -95,6 +98,7 @@ async function handleAanmelding(req, res) {
       body: JSON.stringify({
         from: MAIL_FROM,
         to: [MAIL_TO],
+        reply_to: email,
         subject: `Aanmelding The big 5.0: ${naam} (${aantal})`,
         html,
         text,

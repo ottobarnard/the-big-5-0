@@ -85,9 +85,15 @@
     background: #fff;
   }
 
-  .intro { margin-top: 30px; font-size: 1.15rem; text-align: center; }
-  .intro p { margin: 0 0 10px; }
-  .intro .sig { font-family: "Gochi Hand", cursive; font-size: 1.6rem; color: var(--purple); margin-top: 14px; }
+  .story, .crew { margin-top: 30px; font-size: 1.12rem; }
+  .story { padding: 28px 30px; }
+  .story p, .crew p { margin: 0 0 12px; }
+  .story .lead { font-size: 1.3rem; font-weight: 700; }
+  .in-paper { color: var(--red); text-shadow: none; margin: 0 0 10px; text-align: left; }
+  .crew { text-align: center; margin-top: 46px; }
+  .shout { font-family: "Gochi Hand", cursive; font-size: 2.4rem; color: var(--red); line-height: 1.1; margin: 14px 0 4px !important; }
+  .sig { font-family: "Gochi Hand", cursive; font-size: 1.6rem; color: var(--purple); margin: 6px 0 0 !important; }
+  .photos { margin-top: 30px; }
 
   .invite { margin-top: 34px; padding: 10px; }
   .invite img { width: 100%; display: block; border-radius: 12px; }
@@ -103,11 +109,17 @@
 
   /* programma */
   .program { display: grid; gap: 22px; }
-  .act { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: center; }
-  .act img { width: 120px; height: 120px; object-fit: cover; border-radius: 14px; }
+  .act { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: start; }
+  .act > img { width: 170px; height: 170px; object-fit: cover; border-radius: 14px; }
   .act .time { font-family: "Gochi Hand", cursive; font-size: 1.5rem; color: var(--red); line-height: 1.1; }
-  .act h3 { margin: 2px 0 4px; font-size: 1.35rem; font-weight: 800; }
-  .act p { margin: 0; color: var(--muted); }
+  .act h3 { margin: 2px 0 8px; font-size: 1.4rem; font-weight: 800; }
+  .act p { margin: 0 0 10px; color: var(--muted); }
+  .act p:last-child { margin-bottom: 0; }
+  .pill {
+    display: inline-block; margin-top: 4px; padding: 8px 16px; border-radius: 30px;
+    background: var(--purple); color: var(--paper); font-weight: 700; text-decoration: none;
+  }
+  .pill:hover { background: #561f59; }
   .act .ph {
     width: 120px; height: 120px; border-radius: 14px;
     display: grid; place-items: center;
@@ -133,7 +145,7 @@
   /* formulier */
   form { display: grid; gap: 18px; }
   label { font-weight: 800; display: block; margin-bottom: 6px; }
-  input[type=text], input[type=number], textarea {
+  input[type=text], input[type=number], input[type=email], textarea {
     width: 100%; font: inherit; color: var(--ink);
     padding: 12px 14px; border-radius: 10px;
     border: 2px solid #d9c9a3; background: #fffdf5;
@@ -167,8 +179,9 @@
   footer { text-align: center; color: var(--paper); margin-top: 50px; font-family: "Gochi Hand", cursive; font-size: 1.3rem; opacity: .9; }
 
   @media (max-width: 560px) {
-    .act { grid-template-columns: 84px 1fr; gap: 14px; }
-    .act img, .act .ph { width: 84px; height: 84px; }
+    .act { grid-template-columns: 1fr; gap: 14px; }
+    .act > img { width: 100%; height: 220px; }
+    .story { padding: 20px; }
     .photos { grid-template-columns: 1fr 1fr; }
     .photos figure:nth-child(3) { grid-column: 1 / -1; width: 70%; justify-self: center; }
     .paper { padding: 18px; }
@@ -185,58 +198,70 @@
     <img class="avatar" src="img/tomas-tekening.jpg" alt="Getekend portret van Tomas">
   </header>
 
-  <section class="paper intro tilt-l">
-    <p><strong>Joehoe, save the date!</strong></p>
-    <p>Op zondag 27 december vieren we Tomas z'n 50e verjaardag!<br>Leuk als je erbij bent!</p>
-    <p class="sig">Liefs &amp; groetjes, Camile</p>
+  <section class="paper story tilt-l">
+    <h2 class="in-paper">Vijftig jaar Tomas!</h2>
+    <p class="lead">Een halve eeuw vol avonturen, wilde ideeën, creatieve uitspattingen en een fascinatie voor alles wat vaart.</p>
+    <p>Liever nieuwe werelden bouwen dan de gebaande paden bewandelen: achter iedere horizon valt weer iets nieuws te ontdekken.</p>
+    <p>Met een gezonde dosis creatieve chaos, een zwak voor monsters en dino's en een eindeloze stroom aan ideeën verveelt hij zich nooit.</p>
+    <p>Waarom zou je ook met beide benen op de grond blijven staan als je kunt vliegen op een reuzenvalk, gigantische torens uit rotsen kunt trekken of je eigen boot kunt bouwen?</p>
   </section>
 
-  <div class="paper invite tilt-r">
-    <img src="img/uitnodiging.jpg" alt="Handgemaakte uitnodiging: Save the date, Tomas 50, 27 december, FEEST! Kom je ook?">
-  </div>
-
-  <h2>Het programma</h2>
-  <div class="program">
-    <div class="paper act">
-      <img src="img/dj-tienson.jpg" alt="DJ Tienson achter de draaitafels">
-      <div>
-        <div class="time">17:00 – 19:30</div>
-        <h3>Pizza bakken &amp; plaatjes</h3>
-        <p>We bakken samen pizza, met muziek van DJ Tienson.</p>
-      </div>
-    </div>
-
-    <div class="paper act band">
-      <img src="img/squander-squad.png" alt="Logo van de band Squander Squad">
-      <div>
-        <div class="time">20:00 – 21:00</div>
-        <h3>Live: Squander Squad</h3>
-        <p>De band speelt een uur lang. Alvast een voorproefje:</p>
-      </div>
-      <div class="video">
-        <iframe src="https://www.youtube-nocookie.com/embed/LWhl1YLtovE" title="Squander Squad op YouTube" loading="lazy"
-          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-    </div>
-
-    <div class="paper act">
-      <img src="img/dj-dr-franz.jpg" alt="DJ dr_Franz in groen laserlicht" style="object-position: center 35%">
-      <div>
-        <div class="time">21:00 – ?</div>
-        <h3>DJ dr_Franz</h3>
-        <p>Dansen tot we erbij neervallen.</p>
-      </div>
-    </div>
-  </div>
-
-  <h2>50 jaar Tomas</h2>
   <div class="photos">
     <figure><img src="img/tomas-1.jpg" alt="Tomas met een peddel in de tuin" loading="lazy"></figure>
     <figure><img src="img/tomas-2.jpg" alt="Tomas bij het kampvuur voor een woonboot" loading="lazy"></figure>
     <figure><img src="img/tomas-3.jpg" alt="Tomas tussen de geiten in de bergen" loading="lazy"></figure>
   </div>
 
-  <h2 id="aanmelden">Kom je ook?</h2>
+  <section class="paper crew tilt-r">
+    <p>Op <strong>zondag 27 december</strong> vieren we de eerste vijftig jaar van deze reis, samen met vrienden, familie en iedereen die onderweg deel is gaan uitmaken van zijn bemanning.</p>
+    <p class="shout">Alle hens aan dek!</p>
+    <p class="sig">Liefs, Camile</p>
+  </section>
+
+  <div class="paper invite tilt-l">
+    <img src="img/uitnodiging.jpg" alt="Handgemaakte uitnodiging: Save the date, Tomas 50, 27 december, FEEST! Kom je ook?" loading="lazy">
+  </div>
+
+  <h2>Het programma</h2>
+  <div class="program">
+    <article class="paper act">
+      <img src="img/dj-tienson.jpg" alt="DJ Tienson achter de draaitafels" loading="lazy">
+      <div class="act-body">
+        <div class="time">17:00 – 19:30</div>
+        <h3>Pizza's &amp; Plaatjes met DJ Tienson</h3>
+        <p>Beleg je eigen pizza met je favoriete ingrediënten en laat hem vers bakken in de mobiele pizzaoven op de oprit.</p>
+        <p>Ondertussen verzorgt DJ Tienson de muzikale aftrap van de avond. Tienson ken je van Jungle By Night, misschien van zijn zwoele solo tunes of van zijn radioprogramma Donnie's Dream Show op Echobox Radio. Met een brede muzikale smaak, van jazz en blues tot elektronica en downtempo, neemt hij ons mee op een muzikale ontdekkingsreis.</p>
+        <a class="pill" href="https://www.echobox.radio/shows/donnies-dream-show" target="_blank" rel="noopener">🎧 Luister alvast naar Donnie's Dream Show</a>
+      </div>
+    </article>
+
+    <article class="paper act band">
+      <img src="img/squander-squad.png" alt="Logo van de band Squander Squad" loading="lazy">
+      <div class="act-body">
+        <div class="time">20:00 – 21:00</div>
+        <h3>Live: Squander Squad</h3>
+        <p>Speciaal voor Tomas' vijftigste halen we de zeskoppige folkband Squander Squad aan boord!</p>
+        <p>Met een aanstekelijke mix van Ierse folkrock, klezmer, balkan en country, opzwepende melodieën, ruige zeemansliederen en klassiekers van The Pogues en Flogging Molly zetten deze muzikanten de boel op stelten.</p>
+        <p><strong>Lekker dansen, zingen en proosten op vijftig jaar Tomas!</strong></p>
+      </div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/LWhl1YLtovE" title="Squander Squad op YouTube" loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </article>
+
+    <article class="paper act">
+      <img src="img/dj-dr-franz.jpg" alt="DJ dr_Franz in groen laserlicht" style="object-position: center 35%" loading="lazy">
+      <div class="act-body">
+        <div class="time">21:00 – ?</div>
+        <h3>Dr_Franz</h3>
+        <p>Franz draait wat hij leuk vindt. Verwacht conflicterende genres, afwijkende ritmes, stiltes en soms prachtige cadeautjes.</p>
+        <p>Mixen kun je leren, zeggen ze wel eens. Franz is nooit naar school geweest, hij viert liever feest.</p>
+      </div>
+    </article>
+  </div>
+
+  <h2 id="aanmelden">Kom je aan boord?</h2>
   <section class="paper tilt-l" id="rsvp">
     <form id="rsvp-form" novalidate>
       <div>
@@ -250,8 +275,13 @@
         <div class="hint">Inclusief jezelf.</div>
       </div>
 
+      <div>
+        <label for="email">Laat je e-mail achter voor de laatste info!</label>
+        <input type="email" id="email" name="Email" autocomplete="email" inputmode="email" required>
+      </div>
+
       <div role="radiogroup" aria-labelledby="slapen-label">
-        <label id="slapen-label">Wil je blijven slapen?</label>
+        <label id="slapen-label">Kom je van ver en wil je blijven slapen?</label>
         <div class="choices">
           <label class="choice"><input type="radio" name="Blijven slapen" value="Ja" required><span>Ja, graag!</span></label>
           <label class="choice"><input type="radio" name="Blijven slapen" value="Nee"><span>Nee, ik ga naar huis</span></label>
@@ -281,8 +311,7 @@
 </div>
 
 <script>
-  // Aanmeldingen gaan naar Netlify Forms (formulier "aanmelding").
-  // Netlify mailt ze door naar het adres dat bij Forms → Form notifications staat.
+  // Aanmeldingen gaan naar /api/aanmelding (server.js), die ze doormailt.
   const form = document.getElementById("rsvp-form");
   const msg = document.getElementById("msg");
   const btn = document.getElementById("send");
@@ -300,6 +329,8 @@
 
     if (!naam) { form.Naam.focus(); return showError("Vul je naam even in."); }
     if (!aantal || aantal < 1) { form["Aantal personen"].focus(); return showError("Met hoeveel personen kom je?"); }
+    const email = form.Email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { form.Email.focus(); return showError("Vul een geldig e-mailadres in, dan houden we je op de hoogte."); }
     if (!slapen) { return showError("Laat even weten of je wilt blijven slapen."); }
 
     btn.disabled = true;
@@ -313,6 +344,7 @@
         body: JSON.stringify({
           naam,
           aantal,
+          email,
           slapen: slapen.value,
           bericht: form.Bericht.value.trim(),
           website: form.website.value
