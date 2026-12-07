@@ -1,0 +1,14 @@
+{
+  "name": "the-big-5-0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Uitnodiging en aanmeldformulier voor Tomas z'n 50e",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
